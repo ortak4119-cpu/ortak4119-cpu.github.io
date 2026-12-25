@@ -16,7 +16,7 @@
 <body>
 
 <h1>BulUp – Gizlilik Politikası</h1>
-<p class="date">Yürürlük tarihi: 8 Aralık 2026</p>
+<p class="date">Yürürlük tarihi: 25 Aralık 2026</p>
 
 <p>Bu politika, BulUp mobil oyununun (Android ve iOS) hangi bilgileri nasıl kullandığını açıklar.</p>
 
@@ -24,7 +24,7 @@
 <p>BulUp hesap açmanı istemez. Adın, e-posta adresin, telefon numaran veya konumun gibi seni tanımlayan bilgileri toplamaz.</p>
 
 <h2>Cihazında saklanan bilgiler</h2>
-<p>Oyun ilerlemen, elmasların, kelime defterin, tekrar istatistiklerin ve ayarların yalnızca cihazında saklanır. Bunlar bize veya başka bir sunucuya gönderilmez. Uygulamayı silersen bu bilgiler de silinir. Ayarlar ekranındaki "İlerlemeyi sıfırla" düğmesiyle istediğin zaman silebilirsin. Cihazının yedekleme özelliği açıksa (örneğin Android otomatik yedekleme), oyun ilerlemen cihazının kendi yedeğine dahil edilebilir.</p>
+<p>Oyun ilerlemen, elmasların, kelime defterin, tekrar istatistiklerin ve ayarların yalnızca cihazında saklanır. Bunlar bize veya başka bir sunucuya gönderilmez (aşağıda anlatılan anonim kullanım istatistikleri hariç). Uygulamayı silersen bu bilgiler de silinir. Ayarlar ekranındaki "İlerlemeyi sıfırla" düğmesiyle istediğin zaman silebilirsin. Cihazının yedekleme özelliği açıksa (örneğin Android otomatik yedekleme), oyun ilerlemen cihazının kendi yedeğine dahil edilebilir.</p>
 
 <h2>İnternet bağlantısı</h2>
 <p>BulUp'ı oynamak için internet bağlantısı gerekir. Oyun, bağlantının çalışıp çalışmadığını anlamak için açılırken ve ağ değiştiğinde Google'ın bağlantı kontrol adresine (connectivitycheck.gstatic.com) boş bir istek gönderir. Bu istekte seninle ilgili hiçbir bilgi yoktur; Google yalnızca her internet isteğinde olduğu gibi IP adresini görür.</p>
@@ -45,8 +45,14 @@
 <h2>Uygulama içi satın almalar</h2>
 <p>Satın almalar Google Play veya App Store üzerinden yapılır. Ödeme bilgilerin bize gelmez; yalnızca satın alınan ürünün oyuna teslim edilmesi için mağazanın onayı kullanılır.</p>
 
-<h2>Analitik</h2>
-<p>BulUp analitik veya takip aracı kullanmaz.</p>
+<h2>Analitik ve çökme raporları (Google Firebase)</h2>
+<p>Oyunu geliştirmek için Google Firebase hizmetlerini kullanırız:</p>
+<ul>
+  <li><strong>Firebase Analytics:</strong> oyunun kaç kişi tarafından ve ne kadar oynandığını, hangi bölümlerin bitirildiğini ve ipucu kullanımını anonim olarak ölçer. Bunun için uygulamaya özgü rastgele bir kimlik, cihaz modeli, işletim sistemi ve uygulama sürümü, dil ve IP adresinden çıkarılan yaklaşık ülke/şehir bilgisi kullanılır. Reklam kimliği toplanmaz, veriler reklam kişiselleştirmesi için kullanılmaz ve seni tanımlayan bir bilgi (ad, e-posta vb.) içermez.</li>
+  <li><strong>Firebase Crashlytics:</strong> oyun çöktüğünde hatanın teknik ayrıntılarını (hata kaydı, cihaz modeli, işletim sistemi ve uygulama sürümü) gönderir; böylece hatayı düzeltebiliriz.</li>
+  <li><strong>Firebase Remote Config:</strong> elmas ödülleri ve ipucu fiyatları gibi oyun ayarlarını güncelleme beklemeden ayarlamamızı sağlar; bunun için uygulama Firebase'den ayarları indirir.</li>
+</ul>
+<p>Bu veriler Google sunucularında işlenir; analitik verileri en fazla 14 ay saklanır. Takip veya hedefli reklam amacıyla başka şirketlerle paylaşılmaz. Google'ın bu verileri nasıl işlediği için: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
 
 <h2>Çocuklar</h2>
 <p>BulUp genel kitleye yönelik bir kelime oyunudur ve 13 yaşından küçük çocuklardan bilerek bilgi toplamaz.</p>
@@ -60,7 +66,7 @@
 <hr>
 
 <h1 lang="en">BulUp – Privacy Policy</h1>
-<p class="date" lang="en">Effective date: 8 December 2026</p>
+<p class="date" lang="en">Effective date: 25 December 2026</p>
 <div lang="en">
 <p>This policy explains what information the BulUp mobile game (Android and iOS) uses and how.</p>
 
@@ -68,7 +74,7 @@
 <p>BulUp does not ask you to create an account. It does not collect information that identifies you, such as your name, email address, phone number or location.</p>
 
 <h2>Information stored on your device</h2>
-<p>Your game progress, diamonds, word notebook, review statistics and settings are stored only on your device and are not sent to us or to any other server. Deleting the app deletes this information; you can also erase it at any time with "Reset progress" in Settings. If your device's backup feature is on (for example Android Auto Backup), your progress may be included in your device's own backup.</p>
+<p>Your game progress, diamonds, word notebook, review statistics and settings are stored only on your device and are not sent to us or to any other server (apart from the anonymous usage statistics described below). Deleting the app deletes this information; you can also erase it at any time with "Reset progress" in Settings. If your device's backup feature is on (for example Android Auto Backup), your progress may be included in your device's own backup.</p>
 
 <h2>Internet connection</h2>
 <p>BulUp needs an internet connection to play. To tell whether the connection works, the game sends an empty request to Google's connectivity check address (connectivitycheck.gstatic.com) when it opens and when the network changes. The request contains no information about you; as with any internet request, Google only sees the IP address.</p>
@@ -89,8 +95,14 @@
 <h2>In-app purchases</h2>
 <p>Purchases are handled by Google Play or the App Store. We never receive your payment details; only the store's confirmation is used to deliver the purchased item in the game.</p>
 
-<h2>Analytics</h2>
-<p>BulUp uses no analytics or tracking tools.</p>
+<h2>Analytics and crash reports (Google Firebase)</h2>
+<p>We use Google Firebase services to improve the game:</p>
+<ul>
+  <li><strong>Firebase Analytics</strong> measures anonymously how many people play and for how long, which levels are finished and how hints are used. For this it uses a random app-specific identifier, the device model, operating system and app version, language, and an approximate country/city derived from the IP address. The advertising identifier is not collected, the data is not used for ad personalisation, and it contains nothing that identifies you (such as your name or email).</li>
+  <li><strong>Firebase Crashlytics</strong> sends the technical details of a crash (error log, device model, operating system and app version) so that we can fix it.</li>
+  <li><strong>Firebase Remote Config</strong> lets us adjust game settings such as diamond rewards and hint prices without an app update; for this the app downloads settings from Firebase.</li>
+</ul>
+<p>This data is processed on Google servers; analytics data is kept for at most 14 months. It is not shared with other companies for tracking or targeted advertising. How Google processes it: <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a>.</p>
 
 <h2>Children</h2>
 <p>BulUp is a word game for a general audience and does not knowingly collect information from children under 13.</p>
