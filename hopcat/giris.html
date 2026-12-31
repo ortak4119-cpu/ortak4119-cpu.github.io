@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>HopCat</title>
+<!-- Oyundaki girişin tarayıcıdaki son adımı (autoload/cloud.gd). Hesap kurulunca URL ve KEY aşağıya yazılır,
+     dosya GitHub Pages deposuna konur. KEY herkese açık "publishable" anahtardır; gizli anahtar yazılmaz.
+     Kod, oyuncu sayının oyundakiyle aynı olduğunu onaylamadan gönderilmez: başkasının gönderdiği bağlantı hesabı ele geçiremez. -->
+<style>
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;background:#ffe45c;color:#1f2340}
+main{box-sizing:border-box;width:min(92vw,26rem);padding:2rem;text-align:center;background:#fff;border:5px solid #1f2340;border-radius:2rem;box-shadow:0 8px 0 #1f2340}
+h1{margin:0 0 1rem;font-size:1.8rem}#n{font-size:3.4rem;font-weight:800;letter-spacing:.3rem;margin:.5rem 0}p{font-size:1.15rem;line-height:1.5}
+button{font:inherit;font-weight:700;width:100%;padding:1rem;color:#1f2340;background:#82c6ff;border:4px solid #1f2340;border-radius:1.4rem;cursor:pointer}[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>HopCat</h1>
+<p id="t"></p>
+<div id="n" hidden></div>
+<button id="b" hidden></button>
+</main>
+<script>
+const URL_ = "https://tervkajdoxnjojbpyeam.supabase.co";
+const KEY = "sb_publishable_VSQoev_IbnD8k3iMWV9stg_rDpG8tek";
+const TEXT = {"tr":["Koddaki sayı oyundakiyle aynı mı?","Evet, aynı","Giriş tamam. Şimdi oyuna dön.","Giriş tamamlanmadı. Oyuna dönüp yeniden dene."],"en":["Is this the same code you see in the game?","Yes, it is the same","You are signed in. Go back to the game now.","Signing in was not completed. Go back to the game and try again."],"es":["¿Es el mismo código que ves en el juego?","Sí, es el mismo","Sesión iniciada. Ya puedes volver al juego.","No se completó el inicio de sesión. Vuelve al juego e inténtalo de nuevo."],"pt_BR":["É o mesmo código que aparece no jogo?","Sim, é o mesmo","Login concluído. Agora volte ao jogo.","O login não foi concluído. Volte ao jogo e tente de novo."],"de":["Ist das derselbe Code wie im Spiel?","Ja, derselbe","Du bist angemeldet. Geh jetzt zurück ins Spiel.","Die Anmeldung wurde nicht abgeschlossen. Geh zurück ins Spiel und versuch es noch einmal."],"fr":["Est-ce le même code que dans le jeu ?","Oui, c’est le même","Connexion réussie. Tu peux revenir au jeu.","La connexion n’a pas abouti. Reviens au jeu et réessaie."],"it":["È lo stesso codice che vedi nel gioco?","Sì, è lo stesso","Accesso completato. Ora torna al gioco.","Accesso non completato. Torna al gioco e riprova."],"ru":["Этот код совпадает с кодом в игре?","Да, совпадает","Вход выполнен. Теперь вернись в игру.","Вход не завершён. Вернись в игру и попробуй ещё раз."],"pl":["Czy to ten sam kod co w grze?","Tak, ten sam","Zalogowano. Wróć teraz do gry.","Logowanie nie zostało ukończone. Wróć do gry i spróbuj ponownie."],"id":["Apakah kode ini sama dengan yang ada di permainan?","Ya, sama","Kamu sudah masuk. Sekarang kembali ke permainan.","Proses masuk belum selesai. Kembali ke permainan dan coba lagi."],"vi":["Mã này có giống mã trong trò chơi không?","Có, giống nhau","Đã đăng nhập. Hãy quay lại trò chơi.","Đăng nhập chưa hoàn tất. Hãy quay lại trò chơi và thử lại."],"th":["รหัสนี้ตรงกับรหัสในเกมหรือไม่","ใช่ ตรงกัน","ลงชื่อเข้าใช้แล้ว กลับไปที่เกมได้เลย","ลงชื่อเข้าใช้ไม่สำเร็จ กลับไปที่เกมแล้วลองอีกครั้ง"],"hi":["क्या यही कोड गेम में दिख रहा है?","हाँ, यही है","साइन इन हो गया। अब गेम में लौटें।","साइन इन पूरा नहीं हुआ। गेम में लौटकर फिर कोशिश करें।"],"ar":["هل هذا هو الرمز نفسه الظاهر في اللعبة؟","نعم، هو نفسه","تم تسجيل الدخول. عد الآن إلى اللعبة.","لم يكتمل تسجيل الدخول. عد إلى اللعبة وحاول مرة أخرى."],"ja":["ゲームに表示されているコードと同じですか？","はい、同じです","サインインできました。ゲームに戻ってください。","サインインが完了しませんでした。ゲームに戻ってもう一度お試しください。"],"ko":["게임에 보이는 코드와 같은가요?","네, 같아요","로그인했어요. 이제 게임으로 돌아가세요.","로그인을 마치지 못했어요. 게임으로 돌아가 다시 시도해 주세요."],"zh_CN":["这个代码和游戏里显示的一样吗？","是的，一样","登录成功，请返回游戏。","登录没有完成，请返回游戏重试。"],"zh_TW":["這個代碼和遊戲裡顯示的一樣嗎？","是的，一樣","登入成功，請返回遊戲。","登入沒有完成，請返回遊戲重試。"]};
+const q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.slice(1));
+const get = k => q.get(k) || h.get(k) || "";
+const lang = TEXT[get("l")] ? get("l") : "en", T = TEXT[lang];
+document.documentElement.lang = lang.replace("_", "-");
+document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+const t = document.getElementById("t"), n = document.getElementById("n"), b = document.getElementById("b");
+const state = get("s"), code = get("code"), error = get("error_code") || get("error"), inApp = get("a") === "1";
+history.replaceState(null, "", location.pathname);
+const back = () => { if (inApp) location.href = "hopcat://giris"; };  // iPhone'da oyunun içindeki pencereyi kapatır
+const say = text => { t.textContent = text; n.hidden = b.hidden = true; };
+async function drop() {
+  const r = await fetch(URL_ + "/rest/v1/rpc/login_drop", {method: "POST", headers: {"Content-Type": "application/json", apikey: KEY},
+    body: JSON.stringify({p_state: state, p_code: code, p_error: code ? "" : error || "unknown"})});
+  if (!r.ok) throw new Error(r.status);
+}
+if (!/^[0-9]{4}-[A-Za-z0-9_-]{32}$/.test(state)) say(T[3]);
+else if (!code) { say(T[3]); drop().then(back, () => {}); }
+else {
+  t.textContent = T[0]; n.textContent = state.slice(0, 4); b.textContent = T[1]; n.hidden = b.hidden = false;
+  b.onclick = () => { b.disabled = true; drop().then(() => { say(T[2]); back(); }, () => say(T[3])); };
+}
+</script>
+</body>
+</html>
